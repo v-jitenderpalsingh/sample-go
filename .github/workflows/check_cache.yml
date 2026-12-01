@@ -1,4 +1,4 @@
-name: CGO cache experiment
+name: Test cache key
 
 on: [push, workflow_dispatch]
 
@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@main
-      - uses: actions/setup-go@main
+      - uses: v-jitenderpalsingh/setup-go@test-cache-key
         with:
           go-version: "1.25.0"
           cache: true
@@ -18,8 +18,7 @@ jobs:
       - name: Display Go version
         run: go version
 
-      - name: check runner variables
+      - name: Run main
         run: |
-          echo "ImageOS: $ImageOS"
-          echo "IMAGE_OS: $IMAGE_OS"
-          grep '^ImageOS=' /etc/environment || true
+          go mod download
+          go run .
