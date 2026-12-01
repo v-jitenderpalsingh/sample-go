@@ -7,7 +7,11 @@ permissions:
 
 jobs:
   test:
-    runs-on: macos-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-slim, macos-latest, windows-latest]
     steps:
       - uses: actions/checkout@main
       - uses: actions/setup-go@main
@@ -22,3 +26,9 @@ jobs:
         run: |
           go mod download
           go run .
+
+      - name: Check Go cache
+        run: |
+          echo "OS: $RUNNER_OS"
+          echo "Runner Name: $RUNNER_NAME"
+      
