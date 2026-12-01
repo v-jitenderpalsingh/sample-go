@@ -7,10 +7,10 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-slim
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@main
-      - uses: v-jitenderpalsingh/setup-go@test-cache-key
+      - uses: actions/setup-go@main
         with:
           go-version: "1.26"
           cache: true
