@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-slim, ubuntu-latest]
+        os: [ubuntu-slim, ubuntu-latest, macos-latest, windows-latest]
     steps:
       - uses: actions/checkout@main
       - uses: actions/setup-go@main
@@ -28,8 +28,7 @@ jobs:
           go run .
 
       - name: Check Go cache
+        shell: bash
         run: |
           echo "ImageOS: $ImageOS"
-          echo "IMAGE_OS: $IMAGE_OS"
           grep '^ImageOS=' /etc/environment || true
-          grep '^IMAGE_OS=' /etc/environment || true
