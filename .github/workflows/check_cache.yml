@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-slim, ubuntu-latest]
+        os: [ubuntu-slim, ubuntu-24.04]
     steps:
       - uses: actions/checkout@main
       - uses: actions/setup-go@main
@@ -31,4 +31,7 @@ jobs:
         shell: bash
         run: |
           echo "ImageOS: $ImageOS"
-          grep '^ImageOS=' /etc/environment || true
+          echo "AGENT_TOOLSDIRECTORY: $AGENT_TOOLSDIRECTORY"  
+          echo "RUNNER_TOOL_CACHE: $RUNNER_TOOL_CACHE"
+          echo "XDG_CONFIG_HOME: $XDG_CONFIG_HOME"
+ 
