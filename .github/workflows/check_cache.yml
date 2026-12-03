@@ -27,11 +27,13 @@ jobs:
           go mod download
           go run .
 
-      - name: Check ImageOS value
+      - name: Check values
         shell: bash
         run: |
           echo "ImageOS: $ImageOS"
           echo "AGENT_TOOLSDIRECTORY: $AGENT_TOOLSDIRECTORY"  
           echo "RUNNER_TOOL_CACHE: $RUNNER_TOOL_CACHE"
           echo "XDG_CONFIG_HOME: $XDG_CONFIG_HOME"
- 
+          echo "ImageVersion: $ImageVersion"
+          echo "IMAGE_OS: $IMAGE_OS"
+          echo "IMAGE_VERSION: $IMAGE_VERSION"
