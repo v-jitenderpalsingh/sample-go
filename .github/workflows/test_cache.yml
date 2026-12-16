@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@main
 
       - name: setup go
-        uses: actions/setup-go@main
+        uses: v-jitenderpalsingh/setup-go@test-cache-restore
         with:
           go-version-file: go.mod
 
@@ -25,14 +25,33 @@ jobs:
           go run .
 
       - name: Again setup go
-        uses: actions/setup-go@main
+        id: repeat-go
+        uses: v-jitenderpalsingh/setup-go@test-cache-restore
         with:
           go-version-file: go.mod
-        env:
-          TAR_OPTIONS: '--skip-old-files --warning=existing-file'
       
       - name: Test version
         run: |
+          echo "First cache hit: ${{ steps.repeat-go.outputs.cache-hit }}"
+          go version
+          go mod download
+          go run .
+
+      - name: Again setup go with different path
+        id: second-go
+        uses: v-jitenderpalsingh/setup-go@test-cache-restore
+        with:
+          go-version-file: go.mod
+        env:
+          GOMODCACHE: ${{ runner.temp }}/go-probe/mod
+          GOCACHE: ${{ runner.temp }}/go-probe/build
+
+      - name: Test version with different path
+        env:
+          GOMODCACHE: ${{ runner.temp }}/go-probe/mod
+          GOCACHE: ${{ runner.temp }}/go-probe/build
+        run: |
+          echo "Second cache hit: ${{ steps.second-go.outputs.cache-hit }}"
           go version
           go mod download
           go run .
