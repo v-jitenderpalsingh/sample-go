@@ -1,15 +1,37 @@
-name: Test caching behavior
-on: [workflow_dispatch]
-jobs:
-  test:
-    runs-on: ubuntu-latest
+name: Test workflow
+
+on: [push, workflow_dispatch]
+
+jobs:  
+  test-v7:
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        go: ['1.21', '1.22', '1.10', '1.9']
+        os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
-      - uses: actions/checkout@v7
-      - uses: mahabaleshwars/setup-go@fix/756-cache
+      - name: Checkout
+        uses: actions/checkout@main
+
+      - name: setup go
+        uses: v-jitenderpalsingh/setup-go@test-cache-restore
         with:
-          go-version: ${{ matrix.go }}
+          go-version-file: go.mod
+
+      - name: Run go version
+        run: |
+          go version
+          go mod download
+          go run .
+
+      - name: Again setup go
+        uses: v-jitenderpalsingh/setup-go@test-cache-restore
+        with:
+          go-version-file: go.mod
       
+      - name: Test version
+        run: |
+          go version
+          go mod download
+          go run .
+          
