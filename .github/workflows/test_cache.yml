@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@main
 
       - name: setup go
-        uses: actions/setup-go@main
+        uses: v-jitenderpalsingh/setup-go@test-cache-restore
         with:
           go-version-file: go.mod
 
@@ -26,7 +26,7 @@ jobs:
 
       - name: Again setup go
         id: repeat-go
-        uses: actions/setup-go@main
+        uses: v-jitenderpalsingh/setup-go@test-cache-restore
         with:
           go-version: "1.27"
       
@@ -39,7 +39,7 @@ jobs:
 
       - name: Again setup go with different path
         id: second-go
-        uses: actions/setup-go@main
+        uses: v-jitenderpalsingh/setup-go@test-cache-restore
         with:
           go-version: "1.27"
         env:
